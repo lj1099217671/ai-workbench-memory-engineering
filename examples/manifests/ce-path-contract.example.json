@@ -1,0 +1,14 @@
+{
+  "schema": "ai-ce-path-contract-v1",
+  "status": "EXAMPLE_ONLY",
+  "policy": {
+    "vendor_managed_runtime_keeps_vendor_path": true,
+    "junctions_require_owner_and_target": true,
+    "no_cleanup_by_folder_name": true,
+    "verify_after_change": true
+  },
+  "junctions": [],
+  "environment_variables": [],
+  "appx_contracts": [],
+  "note": "Replace this fixture only in a private configuration area after separately verifying the vendor contract."
+}

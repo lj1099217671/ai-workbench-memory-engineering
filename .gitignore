@@ -1,0 +1,40 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+token.json
+secrets.json
+
+# Runtime state and local evidence
+Memory/Runtime/
+Memory/Inbox/
+private-config/
+private-manifests/
+receipts/
+.test-runtime/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+*.dmp
+
+# User data and exports
+*.xlsx
+*.xls
+*.csv
+*.zip
+*.7z
+*.tar.gz
+*.bak
+Thumbs.db
+.DS_Store
+
+# PowerShell/editor noise
+*.tmp
+*.tmp-*
+*.swp
+.vscode/settings.json
+.idea/

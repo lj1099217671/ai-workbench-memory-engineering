@@ -1,0 +1,8 @@
+{
+  "schema": "ai-project-roots-v1",
+  "status": "EXAMPLE_ONLY",
+  "canonical_new_project_root": "<workbench-root>\\Projects",
+  "canonical_workspace_root": "<workbench-root>\\Workspaces",
+  "protected_roots": [],
+  "legacy_roots": []
+}

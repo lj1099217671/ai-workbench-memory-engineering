@@ -1,0 +1,19 @@
+{
+  "schema": "ai-memory-transition-v1",
+  "status": "EXAMPLE_ONLY",
+  "source": {
+    "role": "shared_authority",
+    "path": "<private-shared-memory-root>",
+    "head": "<commit-sha>"
+  },
+  "candidate": {
+    "role": "candidate-or-archive",
+    "path": "<private-candidate-root>",
+    "head": "<commit-sha>"
+  },
+  "policy": {
+    "single_writer": true,
+    "user_approval_required": true,
+    "no_dual_write": true
+  }
+}

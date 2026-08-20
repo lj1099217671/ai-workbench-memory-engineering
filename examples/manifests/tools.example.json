@@ -1,0 +1,103 @@
+{
+  "schema": "ai-tools-v1",
+  "status": "EXAMPLE_ONLY",
+  "logical_root": "<workbench-root>\\Tools",
+  "workspace_root": "<workbench-root>\\Workspaces",
+  "policy": {
+    "require_project_selection": true,
+    "normal_exit_before_data_copy": true,
+    "force_kill_forbidden": true
+  },
+  "tools": [
+    {
+      "id": "codex",
+      "canonical_name": "Codex",
+      "aliases": ["codex", "chatgpt"],
+      "tool_root": "<workbench-root>\\Tools\\Codex",
+      "workspace": "<workbench-root>\\Workspaces\\Codex",
+      "launch_enabled": false,
+      "verification_status": "UNVERIFIED",
+      "default_surface": "cli"
+    },
+    {
+      "id": "claude",
+      "canonical_name": "Claude",
+      "aliases": ["claude", "claude_desktop"],
+      "tool_root": "<workbench-root>\\Tools\\Claude",
+      "workspace": "<workbench-root>\\Workspaces\\Claude",
+      "launch_enabled": false,
+      "verification_status": "UNVERIFIED",
+      "default_surface": "desktop"
+    },
+    {
+      "id": "opencode",
+      "canonical_name": "OpenCode",
+      "aliases": ["opencode", "opencode_cli"],
+      "tool_root": "<workbench-root>\\Tools\\OpenCode",
+      "workspace": "<workbench-root>\\Workspaces\\OpenCode",
+      "launch_enabled": false,
+      "verification_status": "UNVERIFIED",
+      "default_surface": "cli"
+    },
+    {
+      "id": "grok",
+      "canonical_name": "Grok",
+      "aliases": ["grok", "grok_cli"],
+      "tool_root": "<workbench-root>\\Tools\\Grok",
+      "workspace": "<workbench-root>\\Workspaces\\Grok",
+      "launch_enabled": false,
+      "verification_status": "UNVERIFIED",
+      "default_surface": "cli"
+    },
+    {
+      "id": "kiro",
+      "canonical_name": "Kiro",
+      "aliases": ["kiro", "kiro_cli"],
+      "tool_root": "<workbench-root>\\Tools\\Kiro",
+      "workspace": "<workbench-root>\\Workspaces\\Kiro",
+      "launch_enabled": false,
+      "verification_status": "UNVERIFIED",
+      "default_surface": "cli"
+    },
+    {
+      "id": "cursor",
+      "canonical_name": "Cursor",
+      "aliases": ["cursor", "cursor_ide"],
+      "tool_root": "<workbench-root>\\Tools\\Cursor",
+      "workspace": "<workbench-root>\\Workspaces\\Cursor",
+      "launch_enabled": false,
+      "verification_status": "UNVERIFIED",
+      "default_surface": "desktop"
+    },
+    {
+      "id": "antigravity",
+      "canonical_name": "Antigravity",
+      "aliases": ["antigravity", "antigravity_ide"],
+      "tool_root": "<workbench-root>\\Tools\\Antigravity",
+      "workspace": "<workbench-root>\\Workspaces\\Antigravity",
+      "launch_enabled": false,
+      "verification_status": "UNVERIFIED",
+      "default_surface": "desktop"
+    },
+    {
+      "id": "workbuddy",
+      "canonical_name": "WorkBuddy",
+      "aliases": ["workbuddy", "workbuddy_desktop"],
+      "tool_root": "<workbench-root>\\Tools\\WorkBuddy",
+      "workspace": "<workbench-root>\\Workspaces\\WorkBuddy",
+      "launch_enabled": false,
+      "verification_status": "UNVERIFIED",
+      "default_surface": "desktop"
+    },
+    {
+      "id": "zcode",
+      "canonical_name": "ZCode",
+      "aliases": ["zcode", "zcode_desktop"],
+      "tool_root": "<workbench-root>\\Tools\\ZCode",
+      "workspace": "<workbench-root>\\Workspaces\\ZCode",
+      "launch_enabled": false,
+      "verification_status": "UNVERIFIED",
+      "default_surface": "desktop"
+    }
+  ]
+}

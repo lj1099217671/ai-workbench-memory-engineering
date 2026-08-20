@@ -1,0 +1,23 @@
+{
+  "schema": "ai-operation-receipt-v1",
+  "status": "EXAMPLE_ONLY",
+  "operation": "guarded-example",
+  "executed_utc": "2026-01-01T00:00:00Z",
+  "authorization": "explicit-local-approval-reference",
+  "plan_sha256": "<sha256>",
+  "before": {
+    "kind": "directory",
+    "file_count": 0,
+    "total_bytes": 0
+  },
+  "after": {
+    "kind": "directory",
+    "file_count": 0,
+    "total_bytes": 0
+  },
+  "verification": {
+    "status": "PASS",
+    "checks": ["synthetic example only"]
+  },
+  "rollback": "restore from a verified private snapshot"
+}

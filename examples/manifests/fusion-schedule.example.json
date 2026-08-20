@@ -1,0 +1,14 @@
+{
+  "schema": "ai-memory-fusion-schedule-v1",
+  "status": "EXAMPLE_ONLY",
+  "task_name": "AI_Workbench_MemoryReview",
+  "frequency": "four-times-daily-example",
+  "action": {
+    "executable": "pwsh",
+    "arguments": "-NoProfile -File <private-collector-path>"
+  },
+  "collector_may_write": ["review-bundle-root"],
+  "collector_must_not_write": ["shared-authority", "project-memory"],
+  "promoter": "human-approved-maintainer",
+  "approval_required": true
+}

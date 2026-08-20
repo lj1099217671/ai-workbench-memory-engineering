@@ -1,0 +1,32 @@
+name: Feature request / 功能建议
+description: Propose a focused, vendor-neutral improvement.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 背景问题
+      description: What user-facing problem should be solved?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / 建议方案
+      description: Describe the smallest safe change.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and trade-offs
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundary
+    attributes:
+      label: Public-data check
+      options:
+        - label: This proposal does not require publishing private machine or business data.
+          required: true

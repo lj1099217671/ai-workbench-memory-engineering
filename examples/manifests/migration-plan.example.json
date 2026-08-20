@@ -1,0 +1,17 @@
+{
+  "schema": "ai-workspace-migration-plan-v1",
+  "status": "EXAMPLE_ONLY",
+  "sandbox_root": "<private-sandbox-root>",
+  "policy": {
+    "dry_run_default": true,
+    "apply_requires_explicit_acknowledgement": true,
+    "production_roots_are_not_implicit": true
+  },
+  "moves": [
+    {
+      "id": "example-one",
+      "from": "<private-sandbox-root>\\source",
+      "to": "<private-sandbox-root>\\target"
+    }
+  ]
+}
