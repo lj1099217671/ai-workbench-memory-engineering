@@ -1,6 +1,6 @@
 # Contributing / 参与贡献
 
-Thank you for helping improve AI Workbench & Memory Engineering. Contributions are welcome when they improve the public, vendor-neutral contract without exposing private machine state.
+Thank you for helping improve AI Workbench Memory Engineering. Contributions are welcome when they improve the public, vendor-neutral contract without exposing private machine state.
 
 感谢你改进 AI 工作台与记忆工程。只接受能够改善公开、与厂商无关合同，同时不暴露本机私有状态的贡献。
 

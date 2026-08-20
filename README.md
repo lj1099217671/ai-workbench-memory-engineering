@@ -1,117 +1,142 @@
-# AI Workbench & Memory Engineering
+<div align="center">
+  <h1>AI Workbench Memory Engineering</h1>
+  <p><strong>A privacy-first, receipt-driven memory layer for multi-agent workbenches.</strong></p>
+  <p>面向多 AI 工作台的隐私优先、可审阅记忆治理层。</p>
 
-[![Validate](https://github.com/lj1099217671/ai-workbench-memory-engineering/actions/workflows/validate.yml/badge.svg)](https://github.com/lj1099217671/ai-workbench-memory-engineering/actions/workflows/validate.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+  <p>
+    <a href="https://github.com/lj1099217671/ai-workbench-memory-engineering/actions/workflows/validate.yml"><img src="https://github.com/lj1099217671/ai-workbench-memory-engineering/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+    <a href="https://github.com/lj1099217671/ai-workbench-memory-engineering/releases/latest"><img src="https://img.shields.io/github/v/release/lj1099217671/ai-workbench-memory-engineering?display_name=tag&sort=semver" alt="Latest release"></a>
+    <a href="https://github.com/lj1099217671/ai-workbench-memory-engineering/stargazers"><img src="https://img.shields.io/github/stars/lj1099217671/ai-workbench-memory-engineering?style=flat" alt="GitHub stars"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/lj1099217671/ai-workbench-memory-engineering" alt="Apache-2.0 license"></a>
+    <img src="https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1 or newer">
+  </p>
 
-**Receipt-driven memory governance and workspace safety patterns for multi-tool AI workbenches on Windows.**
+  <p><a href="README.zh-CN.md">简体中文</a> · <a href="docs/architecture.md">Architecture</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="SECURITY.md">Security</a></p>
+</div>
 
-**面向 Windows 多 AI 工具工作台的可审阅、可回滚记忆治理与工作区安全范式。**
+---
 
-## English
+## What this is
 
-AI Workbench & Memory Engineering is a vendor-neutral reference implementation for teams and individuals who use several AI coding or desktop tools against the same Windows machine.
+AI Workbench Memory Engineering is a local-first reference toolkit for people who run multiple coding or desktop agents on the same Windows machine. It turns informal session memory into a small, reviewable operating layer with explicit contracts, human approval, and auditable receipts.
 
-It turns informal “session memory” into a reviewable pipeline:
+The project is designed around one idea:
+
+> A memory candidate can be collected automatically, but authority must be promoted deliberately.
+
+It is vendor-neutral and works with project instructions, shared-memory repositories, PowerShell operations, and ordinary Git workflows. The public repository contains reusable contracts and synthetic fixtures—not a copy of anyone's private machine.
+
+## Why it exists
+
+Without a boundary, multi-agent workbenches tend to accumulate three risks:
+
+- **Authority drift:** a convenient session note silently overrides project instructions.
+- **Unsafe automation:** a collector writes directly to shared memory or moves a live workspace.
+- **Privacy leakage:** paths, credentials, raw conversations, or business data enter a reusable export.
+
+This toolkit addresses those risks with separated delivery, pinned reads, a single controlled writer, fail-closed checks, and receipts that record what was planned and verified.
+
+## How it works
 
 ```text
 project memory / candidate
           │
           ▼
-deterministic collector ──► review bundle ──► human decision
+deterministic intake ──► review bundle ──► human decision
           │                                      │
-          └────────────── receipts ◄────────────┘
+          └──────────────── receipts ◄──────────┘
                                                  │
                                                  ▼
                                       one controlled writer
                                       to shared memory
+                                      at a pinned commit
 ```
 
-The project is intentionally conservative:
+The collector never promotes content by itself. A valid bundle is evidence for review, not authorization.
 
-- project instructions remain the local source of truth;
-- shared memory is read through a pinned Git commit;
-- candidate submission and promotion are separate stages;
-- collection never promotes content by itself;
-- credentials, raw conversations, private business data, and runtime databases stay outside the repository;
-- state-changing operations are guarded, bounded, and receipted.
+## 30-second quick start
 
-This is a reference toolkit, not an AI model, hosted memory service, vendor integration, or guarantee that a local migration is safe without review.
-
-## 中文
-
-AI 工作台与记忆工程是一个与厂商无关的参考实现，面向在同一台 Windows 机器上并行使用多个 AI 编程/桌面工具的个人或团队。
-
-它把随意的“会话记忆”整理为可审阅流水线：项目记忆或候选内容先进入确定性收集器，生成 review bundle，再由人工决定是否进入共享记忆；所有关键状态都有回执，只有一个受控写入者可以晋升共享内容。
-
-本项目坚持以下边界：
-
-- 项目规则优先，项目 SSOT 不被共享记忆覆盖；
-- 共享记忆按固定 Git 提交读取，避免半更新视图；
-- 候选投递、收集、人工融合、晋升严格分离；
-- collector 不能自行写入权威库；
-- 凭据、原始对话、业务数据、工具数据库和本机运行时不进仓库；
-- 有状态操作必须有门禁、范围校验、回执和可逆路径。
-
-## What is included
-
-| Area | Contents |
-| --- | --- |
-| `Operations/` | Parameterized PowerShell scripts for context reads, candidate intake, deterministic review bundles, health checks, validation, and guarded migration experiments |
-| `Launchers/` | A manifest-driven, project-gated launcher example |
-| `examples/manifests/` | Sanitized, vendor-neutral contract examples; they contain no machine inventory or credentials |
-| `Memory/` | The minimum governance policy and public/private data boundary |
-| `docs/` | Architecture, implementation plan, maintainer guide, and research notes |
-| `.github/` | CI, Dependabot, issue forms, pull-request template, and CODEOWNERS |
-
-## Quick start
-
-Requires Windows PowerShell 5.1 or PowerShell 7+, Git, and a local Git repository for the shared-memory root.
+The public package is safe to inspect without connecting a real memory root. Run the contract validator first:
 
 ```powershell
 git clone https://github.com/lj1099217671/ai-workbench-memory-engineering.git
 Set-Location .\ai-workbench-memory-engineering
 
-$env:AI_WORKBENCH_HOME = Join-Path $env:LOCALAPPDATA 'AI-Workbench'
-$env:AI_SHARED_MEMORY_ROOT = Join-Path $env:AI_WORKBENCH_HOME 'Memory\Shared'
-$env:AI_MEMORY_INBOX_ROOT = Join-Path $env:AI_WORKBENCH_HOME 'Memory\Inbox'
-$env:AI_MEMORY_REVIEW_ROOT = Join-Path $env:AI_WORKBENCH_HOME 'Memory\Runtime\reviews'
-
 pwsh -NoProfile -File .\Operations\Test-AIWorkbenchV3.ps1 `
   -RepositoryRoot (Get-Location).Path
 ```
 
-The example manifests are documentation fixtures. Copy them into a private configuration area and replace placeholders with paths that you own before using the launcher or migration experiment. Do not commit the resulting private files.
+On a machine with only Windows PowerShell 5.1, run the same script directly:
+
+```powershell
+.\Operations\Test-AIWorkbenchV3.ps1 -RepositoryRoot (Get-Location).Path
+```
+
+List the sanitized launcher manifest without launching a tool:
+
+```powershell
+.\Launchers\Invoke-AITool.ps1 -ListTools
+```
+
+The checked-in manifests are examples only. Before using a state-changing operation, copy a fixture to a private configuration area, replace every placeholder with a path you own, and keep that private file outside Git. Use `-WhatIf` or plan mode first.
+
+## What is included
+
+| Area | Purpose |
+| --- | --- |
+| `Operations/` | Parameterized PowerShell for pinned context reads, candidate intake, deterministic review bundles, health checks, validation, and a guarded migration example |
+| `Launchers/` | Manifest-driven launcher with project gates and safe defaults |
+| `examples/manifests/` | Vendor-neutral contract fixtures with synthetic values only |
+| `Memory/` | Governance policy, promotion rules, and the public/private data boundary |
+| `docs/` | Architecture, implementation plan, maintainer guide, metadata, and research notes |
+| `.github/` | CI, Dependabot, issue forms, pull-request template, and CODEOWNERS |
+
+## Safety model
+
+| Public repository | Keep private |
+| --- | --- |
+| Schemas, contracts, parameterized scripts, synthetic examples, validation rules, and generic documentation | API keys, tokens, cookies, login/session databases, raw conversations, customer/store data, private URLs, live machine inventory, and unredacted receipts |
+
+Read the [public data boundary](docs/public-data-boundary.md) before exporting anything. The original local export that motivated this project is intentionally not part of this repository.
 
 ## Design principles
 
-1. **Project SSOT first.** Local project instructions and contracts are authoritative for that project.
-2. **Separated delivery.** A tool may submit a candidate, but it cannot promote it.
+1. **Project source of truth first.** Local project instructions and contracts remain authoritative for that project.
+2. **Separate delivery from promotion.** Submission, collection, review, and promotion are distinct stages.
 3. **One writer.** Shared memory has one controlled promotion path.
-4. **Pinned reads.** Readers use an explicit repository, commit, path, and validation boundary.
-5. **Human approval.** A valid bundle is evidence for review, not authorization.
-6. **Fail closed.** Ambiguous paths, unsafe names, reparse points, credential patterns, and missing gates stop the operation.
-7. **Receipts over assertions.** State changes record what was planned, what happened, and how it was verified.
-8. **Public by design.** The public repository contains contracts and synthetic examples, never private machine evidence.
+4. **Pinned reads.** Readers identify the repository, commit, path, and validation boundary.
+5. **Human approval.** A bundle can be ready for review without being approved.
+6. **Fail closed.** Ambiguous paths, reparse points, unsafe names, credential patterns, and missing gates stop the operation.
+7. **Receipts over assertions.** State changes record the plan, result, and verification evidence.
+8. **Public by design.** Reusable contracts are public; private machine evidence is not.
 
-## Safety boundary
+## What this is not
 
-The original local export may contain machine paths, user identifiers, disk identifiers, application state, business project names, or operational receipts. Those materials are deliberately not published here. See [the public data boundary](docs/public-data-boundary.md).
+- Not an AI model, hosted memory SaaS, vector database, or vendor SDK.
+- Not an automatic “memory sync” that can silently rewrite an authoritative store.
+- Not a turnkey production migration or a guarantee that a local path is safe.
+- Not an official Google, OpenAI, Anthropic, Oracle, Amazon, GitHub, or Linux.do project.
 
-Do not paste API keys, access tokens, cookies, login state, raw chat logs, customer/store data, private URLs, or security findings into issues, pull requests, examples, or memory candidates.
+## Documentation map
 
-## Project status
+- **Start here:** [Architecture](docs/architecture.md) · [Public data boundary](docs/public-data-boundary.md)
+- **Operate:** [Memory policy](Memory/POLICY.md) · [Maintainer guide](docs/ZCode-Fusion-Maintainer-Guide.md)
+- **Plan:** [V3.0-lite public implementation plan](docs/AI工作台与记忆工程_落地执行案_V3.0-lite.md) · [Project metadata](docs/PROJECT_METADATA.md)
+- **Contribute safely:** [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY.md) · [Support](SUPPORT.md)
+- **Why these choices:** [Research notes](docs/RESEARCH_NOTES.md)
 
-The first public release is a **reference baseline**. It captures the architecture and safe operating contracts; it is not a drop-in installer for every AI tool. Vendor-specific paths, login/session state, scheduled-task registration, and production migrations require a separate local project decision and verification.
+## Status and compatibility
 
-## Further reading
+The `v0.1.0` release is a **public reference baseline**. It has passed the repository contract validator and PowerShell static analysis in GitHub Actions. It targets Windows PowerShell 5.1 or PowerShell 7+ and ordinary Git repositories.
 
-- [Architecture](docs/architecture.md)
-- [V3.0-lite public implementation plan](docs/AI工作台与记忆工程_落地执行案_V3.0-lite.md)
-- [Maintainer guide](docs/ZCode-Fusion-Maintainer-Guide.md)
-- [Contribution guide](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
-- [License](LICENSE)
+Vendor-specific installation, login/session state, scheduled-task registration, and production migration remain local decisions that require their own approval and verification.
 
-## 致谢与依据
+## Contributing, security, and license
 
-本项目的公开维护边界参考了 GitHub 社区健康文件、OpenSSF 安全基线，以及 Google Gemini CLI、OpenAI Codex、Anthropic Claude Code、Oracle template-repo、AWS SAM CLI 等公开项目的文档与仓库实践；研究记录见 [research notes](docs/RESEARCH_NOTES.md)。这些项目提供的是公开实践参考，本仓库不隶属于任何厂商，也不复制其私有代码或内部流程。
+Small, focused improvements are welcome when they preserve the public/private boundary. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
+
+Licensed under the [Apache License 2.0](LICENSE).
+
+## Research basis
+
+The repository structure and maintenance surface were informed by public practices from GitHub community-health files, OpenSSF, Google Gemini CLI, OpenAI Codex, Anthropic Claude Code, Oracle's template repository, and AWS SAM CLI. See [the research notes](docs/RESEARCH_NOTES.md) for links and the boundary between inspiration and affiliation.

@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+Documentation and discoverability improvements:
+
+- Reworked the README around the project's value proposition, quick start, safety model, and documentation map.
+- Added a complete Chinese landing page at `README.zh-CN.md`.
+- Added a single source of truth for the display title, short description, search terms, and reader promise.
+
 ## [0.1.0] - 2026-08-20
 
 Initial public reference baseline.
